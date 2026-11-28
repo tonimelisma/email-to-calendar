@@ -1,0 +1,10 @@
+#!/bin/sh
+# Everything CI checks, in one command: shell syntax of every wrapper script, the unittest suite
+# and the requirement/doc traceability check. Run before every push.
+set -eu
+cd "$(dirname "$0")/.."
+for f in scripts/*.sh; do
+  bash -n "$f"
+done
+scripts/run_tests.sh
+script/process-check

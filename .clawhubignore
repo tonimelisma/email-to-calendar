@@ -1,0 +1,6 @@
+# Development files that are not part of the published skill. `clawhub skill publish` also
+# honors .gitignore and skips dotfiles (.github, this file).
+CLAUDE.md
+AGENTS.md
+docs/
+script/

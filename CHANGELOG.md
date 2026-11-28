@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.13.4] - 2026-11-28
+
+### Changed
+- **Development process**: `CLAUDE.md` (with `AGENTS.md` linked to it) holds the Definition of
+  Done, moved out of `CONTRIBUTING.md`; `docs/` adds requirements (E2C-001..E2C-080), an
+  architecture overview, three ADRs and lessons; CI runs the test suite on every pull request
+  and weekly. The default branch is now `main`.
+- **`.clawhubignore`**: keeps the development files (`CLAUDE.md`, `AGENTS.md`, `docs/`,
+  `script/`) out of the published skill.
+- **SETUP.md**: the onboarding example shows `you@example.com` instead of a real address.
+- **CONTRIBUTING.md**: no hard-coded install path; commits stage only the changed files.
+
 ## [1.13.3] - 2026-06-30
 
 ### Added

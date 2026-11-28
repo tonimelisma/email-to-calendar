@@ -1,0 +1,15 @@
+# Weekly update proposals, one grouped pull request. Security updates open right away
+# regardless. Actions are pinned by commit SHA with a `# vX.Y.Z` comment, which Dependabot keeps
+# up to date. The Python code uses the standard library only, so there is no pip ecosystem.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]
