@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.6] - 2026-11-28
+
+### Changed
+- **Examples**: the sample events and patterns in `SKILL.md`, `SETUP.md` and the
+  `update_invite_status.sh` usage comment are invented generic ones, and the sample email ID is
+  a made-up value.
+
 ## [1.13.5] - 2026-11-28
 
 ### Added

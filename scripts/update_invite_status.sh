@@ -7,7 +7,7 @@
 # Status values: pending, created, dismissed, expired
 #
 # Examples:
-#   update_invite_status.sh --invite-id inv_20260201_001 --event-title "Spring Picnic" --status created --event-id abc123
+#   update_invite_status.sh --invite-id inv_20260201_001 --event-title "Book Fair" --status created --event-id abc123
 #   update_invite_status.sh --email-id 18a1b2c3d4e5f607 --event-title "Holiday Closure" --status dismissed
 
 SCRIPT_DIR="$(dirname "$0")"

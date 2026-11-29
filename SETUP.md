@@ -144,7 +144,7 @@ The skill guesses the best mode based on your email pattern:
   },
   "event_rules": {
     "ignore_patterns": ["fundraiser", "club meeting", "volunteer request"],
-    "auto_create_patterns": ["No School", "holiday", "Holiday Closure"]
+    "auto_create_patterns": ["No School", "holiday", "Early Release Day"]
   },
   "email_handling": {
     "mark_read": true,
