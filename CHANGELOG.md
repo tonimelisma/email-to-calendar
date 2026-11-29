@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.13.5] - 2026-11-28
+
+### Added
+- **Provider-layer tests**: `test_calendar_ops.py` and `test_email_ops.py` run `calendar_ops.py`,
+  `email_ops.py`, `create_event.sh`, `calendar_search.sh` and `email_modify.sh` against a
+  stand-in `gog` on a temporary `PATH`. They check that arguments with quotes, spaces and
+  `$(...)` reach `gog` unchanged and are never run by a shell, and that `--send-updates all` is
+  added only when the installed `gog` supports it (E2C-070, E2C-071). The new files are listed
+  in `.clawhubignore`, so the published skill does not ship them.
+
 ## [1.13.4] - 2026-11-28
 
 ### Changed

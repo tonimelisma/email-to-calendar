@@ -20,7 +20,11 @@ product; this document covers the code under `scripts/`.
 - `scripts/utils/json_store.py`, `common.py`, `date_parser.py`: shared storage, formatting and
   parsing helpers.
 - `scripts/tests/`: `unittest` suites, one per utility module, each patching the module's file
-  path to a temporary directory; `scripts/run_tests.sh` runs them.
+  path to a temporary directory; `scripts/run_tests.sh` runs them. The provider-layer suites
+  (`test_calendar_ops.py`, `test_email_ops.py`) run the utilities and wrappers as processes with
+  a temporary `HOME` and a stand-in `gog` (`fake_gog.py`, installed by `gog_sandbox.py`) first
+  on `PATH`, which records each call's argv and answers `calendar create --help` with or without
+  `--send-updates`.
 
 ## Data
 

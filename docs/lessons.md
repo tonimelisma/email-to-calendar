@@ -14,8 +14,3 @@ CLAUDE.md.
   event containing that word on the same date (fixed in 1.13.0).
 - Docs the agent reads must match the scripts: an example that called `gog calendar create`
   directly contradicted the first critical rule and taught the agent to bypass tracking.
-
-## Open problems
-
-- The wrapper scripts and the `gog` calls have no tests; a stand-in `gog` would cover E2C-070
-  and E2C-071.

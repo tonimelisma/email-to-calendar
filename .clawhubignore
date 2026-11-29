@@ -4,3 +4,7 @@ CLAUDE.md
 AGENTS.md
 docs/
 script/
+scripts/tests/fake_gog.py
+scripts/tests/gog_sandbox.py
+scripts/tests/test_calendar_ops.py
+scripts/tests/test_email_ops.py

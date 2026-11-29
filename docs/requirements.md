@@ -75,12 +75,9 @@ is specified in `SKILL.md`; requirements here cover what the scripts guarantee.
 ## Calendar and mail provider
 
 - **E2C-070** The skill shall run every Gmail and Calendar operation through the `gog` CLI with
-  list-form arguments, never through a shell.
-  unverified: no test runs the wrapper scripts against a stand-in `gog`; checked by review and
-  ClawHub's static security scan.
+  list-form arguments, never through a shell. [verified]
 - **E2C-071** Where `gog` supports `--send-updates`, the skill shall send attendee updates when
-  creating or updating events.
-  unverified: needs a `gog` binary; no stand-in exists in the tests.
+  creating or updating events. [verified]
 
 ## Packaging
 
