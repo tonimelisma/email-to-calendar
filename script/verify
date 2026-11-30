@@ -1,6 +1,7 @@
 #!/bin/sh
 # Everything CI checks, in one command: shell syntax of every wrapper script, the unittest suite
-# and the requirement/doc traceability check. Run before every push.
+# and the requirement/doc traceability check. CI runs it; sessions don't run it locally before
+# pushing.
 set -eu
 cd "$(dirname "$0")/.."
 for f in scripts/*.sh; do
