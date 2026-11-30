@@ -74,7 +74,7 @@ product the agent reads. Architecture: [docs/architecture.md](docs/architecture.
 ## Commands
 
 ```sh
-script/verify                                   # everything CI checks; run before every push
+script/verify                                   # everything CI checks (CI runs it; see Increment lifecycle)
 ./scripts/run_tests.sh                          # full test suite
 ./scripts/run_tests.sh test_date_parser         # one test module (add a class, then a method)
 script/process-check                            # requirements, Validates tags and doc links agree
@@ -103,7 +103,10 @@ There is no build step and no formatter; `script/verify` also runs `bash -n` on 
 2. **Ready**: write the Definition of Ready in the PR body: the problem, requirement IDs or
    issue, acceptance criteria, what is out of scope.
 3. **Test first**, then implement with the instrumentation flywheel.
-4. **Verify** with the one verify command; it must be green before pushing.
+4. **Verify in CI, once.** Locally run only the tests you wrote or touched (red, then green) and
+   the seconds-long checks (format, lint). Never run the full suite or `script/verify` locally as
+   a pre-push gate: push, open the PR and let CI run it; do the docs while it runs. Reproduce a CI
+   failure locally with only the failing test.
 5. **Docs** (requirements, architecture, ADRs, lessons, this file) in the same PR.
 6. **Land**: PR, wait for `CI gate`, squash-merge (see Git, CI and PRs).
 7. **Report**: after the merge, one PR comment with the Definition of Done checklist and the final
@@ -122,9 +125,15 @@ of merged PRs. That information belongs in the PR and its comments.
   the body, and that a PR titled `fix...` changes a test.
 - `CI gate` is the one required check: a job that needs every other job. Wait for it
   (`script/stage pre-merge <PR>`), and fix every failure; never bypass it.
-- Squash-merge as soon as `CI gate` is green, without asking: in a cloud session with
+- Squash-merge as soon as `CI gate` is green, without asking, in every session with
   `gh api -X PUT repos/<owner>/<repo>/pulls/<N>/merge -f merge_method=squash -f sha=<head sha>`
-  (`script/stage post-merge <PR>` does this); locally with `gh pr merge --auto --squash`.
+  (`script/stage post-merge <PR>` does this). Never `gh pr merge`: it uses GraphQL, which cloud
+  sessions can't reach. A PR need not be up to date with main: the push to main tests the merged
+  tree again unless it is exactly the tree the PR tested (`script/ci-tested-tree`), and a
+  release ships only a main commit whose `CI gate` passed. A red main is fixed before new work.
+- CI never tests the same tree twice: slow jobs skip when `script/ci-tested-tree` finds the tree
+  already passed (a description edit, a re-run, an up-to-date merge); the weekly run always runs
+  everything.
 - Merging to main is the release; publishing it to ClawHub is the maintainer's step (below).
 - The cloud sessions' GitHub proxy refuses tag pushes, branch deletion and GraphQL: use the REST
   API (`gh api`), and leave branch deletion to GitHub's delete-on-merge and the branch-cleanup
@@ -137,9 +146,11 @@ of merged PRs. That information belongs in the PR and its comments.
   name the version for the maintainer to publish: from an up-to-date main,
   `clawhub skill publish . --version X.Y.Z --slug email-to-calendar --dry-run`, then without
   `--dry-run`.
-- CI (`.github/workflows/ci.yml`): `test` (`script/verify`), `process` (`script/process-check`,
-  and `script/pr-check` on PRs), and `CI gate`; also weekly on main. Branch cleanup:
-  `.github/workflows/branch-cleanup.yml`.
+- CI (`.github/workflows/ci.yml`): `tested` (whether this tree already passed), `test`
+  (`script/verify`, skipped on an already-tested tree), `process` (`script/process-check`, the
+  `script/ci-tested-tree` self-test, and `script/pr-check` on PRs), and `CI gate`; also weekly on
+  main. A new push to a PR cancels its older run; main and scheduled runs always finish. Branch
+  cleanup: `.github/workflows/branch-cleanup.yml`.
 
 ## Privacy review
 
@@ -156,7 +167,8 @@ An increment is done when every line holds; the final report marks each âœ… or â
 - [ ] Start stage clean: main CI, the last scheduled run and recent review comments were green or
       fixed first.
 - [ ] Tests first; the regression test's red output before the fix is quoted.
-- [ ] The verify command is green, and CI is green on the final commit.
+- [ ] The new and changed tests ran red, then green, locally; `CI gate` is green on the final
+      commit.
 - [ ] Traceability and doc checks (`script/process-check`, `script/pr-check`) are green.
 - [ ] Docs and CLAUDE.md are updated in the same PR.
 - [ ] Instrumentation reviewed on touched paths: what was added, what removed, or why it is
