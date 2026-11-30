@@ -50,5 +50,6 @@ sees it.
 
 ## Releases
 
-The version is the `SKILL.md` frontmatter `version`; the maintainer publishes to ClawHub after
-merging ([ADR 0003](adr/0003-version-in-skill-frontmatter-published-by-maintainer.md)).
+The version is the `SKILL.md` frontmatter `version`; each version bump is published to ClawHub
+with the maintainer's login right after it merges
+([ADR 0003](adr/0003-version-in-skill-frontmatter-published-by-maintainer.md)).
