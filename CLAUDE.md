@@ -134,7 +134,7 @@ of merged PRs. That information belongs in the PR and its comments.
 - CI never tests the same tree twice: slow jobs skip when `script/ci-tested-tree` finds the tree
   already passed (a description edit, a re-run, an up-to-date merge); the weekly run always runs
   everything.
-- Merging to main is the release; publishing it to ClawHub is the maintainer's step (below).
+- Merging to main is the release; publishing it to ClawHub follows at once (below).
 - The cloud sessions' GitHub proxy refuses tag pushes, branch deletion and GraphQL: use the REST
   API (`gh api`), and leave branch deletion to GitHub's delete-on-merge and the branch-cleanup
   workflow.
@@ -142,10 +142,12 @@ of merged PRs. That information belongs in the PR and its comments.
 - Versions: every change bumps `version` in the `SKILL.md` frontmatter (PATCH for fixes and
   tweaks, MINOR for features, MAJOR for breaking changes to the scripts or workflow) and adds a
   `CHANGELOG.md` entry.
-- Publishing to ClawHub needs the maintainer's ClawHub login, so sessions stop at the merge and
-  name the version for the maintainer to publish: from an up-to-date main,
-  `clawhub skill publish . --version X.Y.Z --slug email-to-calendar --dry-run`, then without
-  `--dry-run`.
+- Publishing each merged version bump to ClawHub is approved in advance: do it right away,
+  without asking. It needs the maintainer's ClawHub login. A session that has it (a local session
+  on the maintainer's machine) publishes as soon as the version-bump PR merges, from a fresh clone
+  of main: `clawhub skill publish . --version X.Y.Z --slug email-to-calendar --dry-run`, then
+  without `--dry-run`, and reports the published version. A session without it (a cloud session)
+  names the version in its final report, and the next local session publishes it.
 - CI (`.github/workflows/ci.yml`): `tested` (whether this tree already passed), `test`
   (`script/verify`, skipped on an already-tested tree), `process` (`script/process-check`, the
   `script/ci-tested-tree` self-test, and `script/pr-check` on PRs), and `CI gate`; also weekly on
@@ -175,7 +177,8 @@ An increment is done when every line holds; the final report marks each âœ… or â
       adequate.
 - [ ] Privacy review done on every commit's staged diff.
 - [ ] Every review thread is answered or resolved.
-- [ ] Merged; main CI green; the version to publish is named for the maintainer.
+- [ ] Merged; main CI green; a version bump is published to ClawHub (or, without the login,
+      named for the next local session to publish).
 - [ ] Clean up: only main and open PRs' branches remain on the remote; the working tree is clean.
 
 ### Final increment report

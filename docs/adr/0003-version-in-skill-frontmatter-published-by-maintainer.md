@@ -1,7 +1,13 @@
 # 0003. The version lives in SKILL.md frontmatter and the maintainer publishes to ClawHub
 
-- Status: accepted
+- Status: accepted; amended 2026-11-29 (who publishes)
 - Date: 2026-06-30
+
+> **Amended 2026-11-29.** The maintainer approved publishing every merged version bump in
+> advance. A session with the maintainer's ClawHub login (a local session on the maintainer's
+> machine) publishes right after the merge from a fresh clone of main, `--dry-run` first, and
+> reports the version; a session without it (a cloud session) names the version in its final
+> report and the next local session publishes it. Credentials still stay off CI.
 
 ## Context and problem
 
@@ -39,13 +45,16 @@ E2C-080.
 ## Decision
 
 The `version` field in the `SKILL.md` frontmatter is the only version; every change bumps it and
-adds a `CHANGELOG.md` entry. The repository has no `package.json`. After a merge the maintainer
-publishes with `clawhub skill publish . --version X.Y.Z --slug email-to-calendar` from main;
-sessions stop at the merge. `.clawhubignore` keeps development files out of the bundle.
+adds a `CHANGELOG.md` entry. The repository has no `package.json`. After a version-bump merge,
+a session with the maintainer's ClawHub login publishes at once with
+`clawhub skill publish . --version X.Y.Z --slug email-to-calendar` from a fresh clone of main; a
+session without it names the version for the next local session to publish. `.clawhubignore`
+keeps development files out of the bundle.
 
 ## Consequences
 
-- A session's work ends at the merge; publishing is listed as the maintainer's step.
+- A local session's work ends at the publish; a cloud session's ends at the merge, with the
+  version named for the next local session.
 - New development files must be added to `.clawhubignore`.
 
 ## Confirmation
